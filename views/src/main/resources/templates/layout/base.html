@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$CONTENT_TITLE | LigiPredictor">LigiPredictor</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+    <link rel="alternate icon" th:href="@{/favicon.ico}">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Core Styles -->
+    <style>
+        /* Hide Alpine elements until ready */
+        [x-cloak] { display: none !important; }
+
+        /* Minimal transitions */
+        .htmx-swapping { opacity: 0; transition: opacity 100ms; }
+        .htmx-settling { opacity: 1; transition: opacity 100ms; }
+        
+        /* Prediction row states */
+        .prediction-row { transition: background-color 100ms; }
+        .prediction-row:hover:not(.no-hover) { background-color: #f9fafb; }
+        .prediction-row.swapping { background-color: #fef3c7; }
+        .prediction-row.selected-pulse { background-color: #eff6ff; }
+
+        /* Loading indicators */
+        .htmx-request .htmx-indicator { display: inline; }
+        .htmx-indicator { display: none; }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin { animation: spin 1s linear infinite; }
+
+        /* Form select styling */
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1em;
+            padding-right: 3.5rem;
+        }
+
+        /* LIVE indicator */
+        @keyframes subtle-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        .live-indicator { animation: subtle-pulse 3s ease-in-out infinite; }
+    </style>
+
+    <!-- Page-specific styles -->
+    <th:block layout:fragment="styles"></th:block>
+
+    <!-- App initialization -->
+    <script th:src="@{/js/app.js}" type="module" defer></script>
+
+    <!-- Page-specific scripts -->
+    <th:block layout:fragment="scripts"></th:block>
+</head>
+
+<body class="bg-gray-50 min-h-screen" x-data="{ mobileMenuOpen: false }">
+    <!-- Global Loading Toast -->
+    <div th:replace="~{components/loading-toast :: toast}"></div>
+
+    <!-- Navigation -->
+    <div th:replace="~{components/navigation :: nav}"></div>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Flash Messages -->
+        <div th:replace="~{components/flash-messages :: messages}"></div>
+
+        <!-- Page Content -->
+        <div layout:fragment="content">
+            <!-- Page-specific content injected here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div th:replace="~{components/footer :: footer}"></div>
+
+    <!-- Global HTMX Configuration -->
+    <script>
+        // CSRF token handling
+        document.body.addEventListener('htmx:configRequest', (event) => {
+            const csrfToken = document.querySelector('meta[name="_csrf"]')?.content;
+            if (csrfToken) {
+                event.detail.headers['X-CSRF-TOKEN'] = csrfToken;
+            }
+        });
+
+        // Smooth scroll after navigation
+        document.body.addEventListener('htmx:afterSwap', (event) => {
+            if (event.detail.target.id === 'main-content') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Re-initialize Alpine after HTMX swaps
+        document.body.addEventListener('htmx:afterSwap', (event) => {
+            if (window.Alpine && event.detail.target.querySelector('[x-data]')) {
+                window.Alpine.initTree(event.detail.target);
+            }
+        });
+
+        // Global error handler
+        document.body.addEventListener('htmx:responseError', (event) => {
+            console.error('HTMX Error:', event.detail);
+            alert('An error occurred. Please try again.');
+        });
+    </script>
+
+    <!-- Page-specific initialization -->
+    <th:block layout:fragment="page-scripts"></th:block>
+</body>
+</html>

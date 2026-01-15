@@ -1,0 +1,73 @@
+<!-- Private Fragment: Contextual Banners -->
+<div th:fragment="banners">
+    <!-- Mode Indicator Banner -->
+    <div x-cloak x-show="canSwap"
+         class="contextual-banner rounded-lg p-3 mb-4"
+         :class="isInitialPrediction ? 'bg-blue-50 border border-blue-200' : 'bg-blue-50 border border-blue-200'">
+        <!-- Initial Prediction Mode -->
+        <p x-show="isInitialPrediction" class="text-sm text-blue-800">
+            <strong>Make your initial prediction!</strong> Click teams to swap their positions. Unlimited changes until you submit.
+        </p>
+
+        <!-- Regular Swap Mode -->
+        <p x-show="!isInitialPrediction"
+           th:unless="${swapStatus != null && swapStatus.canSwap && swapStatus.message.contains('first swap')}"
+           class="text-sm text-blue-700">
+            <strong>ℹ️ Swap Limit:</strong> You can swap one pair of teams per 24h period. Choose strategically!
+        </p>
+
+        <!-- First Swap Bonus -->
+        <p th:if="${swapStatus != null && swapStatus.canSwap && swapStatus.message.contains('first swap')}"
+           x-show="!isInitialPrediction"
+           class="text-sm text-green-800">
+            <strong>✨ First swap bonus!</strong> Make your first swap without waiting 24 hours.
+        </p>
+    </div>
+
+    <!-- State Indicator Banner -->
+    <div x-cloak x-show="canSwap"
+         class="contextual-banner rounded-lg p-3 mb-4"
+         :class="{
+             'bg-blue-50 border border-blue-300': selectedTeam !== null,
+             'bg-red-50 border border-red-300': exceedsLimit() && selectedTeam === null,
+             'bg-amber-50 border border-amber-300': !exceedsLimit() && dirtyCount > 0 && selectedTeam === null,
+             'bg-gray-50 border border-gray-200': !exceedsLimit() && selectedTeam === null && dirtyCount === 0
+         }">
+
+        <!-- Team Selected -->
+        <p x-show="selectedTeam !== null" class="text-sm text-blue-800">
+            <strong x-text="teams.find(t => t.code === selectedTeam)?.name"></strong> selected.
+            Click another team to swap, or click again to deselect.
+        </p>
+
+        <!-- Swap Limit Exceeded -->
+        <p x-show="exceedsLimit() && selectedTeam === null" class="text-sm text-red-800">
+            <strong>Swap limit exceeded!</strong>
+            You've made <span x-text="swapCount"></span> swaps but only 1 is allowed per 24h.
+            <a @click="reset()" class="underline cursor-pointer font-semibold">Reset</a>
+        </p>
+
+        <!-- Changes Made -->
+        <p x-show="!exceedsLimit() && dirtyCount > 0 && selectedTeam === null" class="text-sm text-amber-800">
+            You've made <strong><span x-text="swapCount"></span> swap(s)</strong>.
+            Review your changes below, then update to save or
+            <a @click="reset()" class="underline cursor-pointer font-semibold">reset</a> to undo.
+        </p>
+
+        <!-- No Changes -->
+        <p x-show="!exceedsLimit() && selectedTeam === null && dirtyCount === 0" class="text-sm text-gray-700">
+            Click a team to select it, then click another team to swap their positions.
+        </p>
+    </div>
+
+    <!-- Cooldown Active (replaces both banners) -->
+    <div x-cloak x-show="!canSwap"
+         class="contextual-banner bg-yellow-50 border border-yellow-300 rounded-lg p-3 mb-4">
+        <p class="text-sm text-yellow-800">
+            <span th:if="${swapStatus != null}"
+                  th:utext="${#strings.replace(swapStatus.message, 'Cooldown active.', '<strong>Cooldown active.</strong>')}">
+                <strong>Cooldown active.</strong> Next modification available soon.
+            </span>
+        </p>
+    </div>
+</div>

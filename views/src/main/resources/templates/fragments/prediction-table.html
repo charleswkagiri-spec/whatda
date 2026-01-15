@@ -1,0 +1,61 @@
+<!-- Prediction Table Fragment -->
+<div th:fragment="table(predictions, canSwap, isHistorical)"
+     id="prediction-table">
+    <div class="overflow-x-auto">
+        <table class="min-w-full table-fixed">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-16">
+                        Pos
+                    </th>
+                    <th scope="col" class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Team
+                    </th>
+                    <!-- Historical columns -->
+                    <th th:if="${isHistorical}"
+                        scope="col"
+                        class="px-2 sm:px-3 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider w-14 sm:w-20">
+                        Hit
+                    </th>
+                    <th th:if="${isHistorical}"
+                        scope="col"
+                        class="px-2 sm:px-3 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider w-14 sm:w-20">
+                        Pos
+                    </th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                <tr th:each="pred : ${predictions}"
+                    th:attr="data-team-code=${pred.teamCode}"
+                    th:classappend="${canSwap ? 'cursor-pointer hover:bg-gray-50' : 'no-hover'}"
+                    class="prediction-row transition-all duration-200">
+                    <!-- Position -->
+                    <td class="px-3 py-4 whitespace-nowrap">
+                        <span class="text-sm font-bold text-gray-900" th:text="${pred.position}">1</span>
+                    </td>
+
+                    <!-- Team -->
+                    <td class="px-3 py-4 whitespace-nowrap">
+                        <div th:replace="~{components/team-badge :: badge(${pred.teamCode}, ${pred.teamName})}"></div>
+                    </td>
+
+                    <!-- Historical: Hit -->
+                    <td th:if="${isHistorical}"
+                        class="px-2 sm:px-3 py-3 sm:py-4 whitespace-nowrap text-right">
+                        <span th:if="${pred.hit != null}"
+                              th:classappend="${pred.hit == 0 ? 'text-green-600 font-bold' : 'text-red-600'}"
+                              class="text-xs sm:text-sm font-semibold"
+                              th:text="${pred.hit}">0</span>
+                    </td>
+
+                    <!-- Historical: Actual Position -->
+                    <td th:if="${isHistorical}"
+                        class="px-2 sm:px-3 py-3 sm:py-4 whitespace-nowrap text-right">
+                        <span class="text-xs sm:text-sm text-gray-400"
+                              th:text="${pred.actualPosition}">1</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

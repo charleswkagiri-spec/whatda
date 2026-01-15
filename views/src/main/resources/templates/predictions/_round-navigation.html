@@ -1,0 +1,61 @@
+<!-- Private Fragment: Round Navigation -->
+<div th:fragment="nav" class="flex flex-col space-y-3">
+    <!-- Navigation Controls -->
+    <div class="flex items-center justify-between gap-2">
+        <!-- Previous Button -->
+        <button th:attr="hx-get=@{/predictions/me(round=${viewingRound - 1})}"
+                hx-target="#prediction-page"
+                hx-swap="outerHTML swap:300ms"
+                hx-push-url="true"
+                th:disabled="${viewingRound <= 1}"
+                th:classappend="${viewingRound <= 1 ? 'opacity-50 cursor-not-allowed' : ''}"
+                class="inline-flex items-center px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition">
+            <svg class="h-4 w-4 sm:mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span class="hidden sm:inline">Previous</span>
+        </button>
+
+        <!-- Round Dropdown -->
+        <select th:attr="hx-get=@{/predictions/me}"
+                hx-trigger="change"
+                hx-target="#prediction-page"
+                hx-swap="outerHTML swap:300ms"
+                hx-push-url="true"
+                hx-include="this"
+                name="round"
+                class="flex-1 form-select px-3 py-2 text-sm border border-gray-300 rounded-md">
+            <option th:each="r : ${#numbers.sequence(1, currentRound)}"
+                    th:value="${r}"
+                    th:selected="${r == viewingRound}"
+                    th:text="${r == currentRound ? 'GW ' + r + ' (Current)' : 'GW ' + r}">
+                Gameweek 19
+            </option>
+        </select>
+
+        <!-- Next Button -->
+        <button th:attr="hx-get=@{/predictions/me(round=${viewingRound + 1})}"
+                hx-target="#prediction-page"
+                hx-swap="outerHTML swap:300ms"
+                hx-push-url="true"
+                th:disabled="${viewingRound >= currentRound}"
+                th:classappend="${viewingRound >= currentRound ? 'opacity-50 cursor-not-allowed' : ''}"
+                class="inline-flex items-center px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition">
+            <span class="hidden sm:inline">Next</span>
+            <svg class="h-4 w-4 sm:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Jump to Current -->
+    <div th:if="${!isCurrentRound}" class="flex justify-center sm:justify-end">
+        <button th:attr="hx-get=@{/predictions/me(round=${currentRound})}"
+                hx-target="#prediction-page"
+                hx-swap="outerHTML swap:300ms"
+                hx-push-url="true"
+                class="text-sm font-medium text-indigo-600 hover:text-indigo-700 transition">
+            Jump to Current →
+        </button>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+<!-- Card Component -->
+
+<!-- Simple card -->
+<div th:fragment="simple" class="bg-white rounded-lg shadow-sm p-6">
+    <th:block layout:fragment="card-content"></th:block>
+</div>
+
+<!-- Card with header -->
+<div th:fragment="with-header(title)" class="bg-white rounded-lg shadow-sm">
+    <div class="px-6 py-4 border-b border-gray-200">
+        <h2 class="text-xl font-bold text-gray-900" th:text="${title}">Card Title</h2>
+    </div>
+    <div class="px-6 py-4">
+        <th:block layout:fragment="card-content"></th:block>
+    </div>
+</div>
+
+<!-- Card with header and actions -->
+<div th:fragment="with-header-actions(title)" class="bg-white rounded-lg shadow-sm">
+    <div class="px-6 py-4 border-b border-gray-200">
+        <div class="flex justify-between items-center">
+            <h2 class="text-xl font-bold text-gray-900" th:text="${title}">Card Title</h2>
+            <div>
+                <th:block layout:fragment="card-actions"></th:block>
+            </div>
+        </div>
+    </div>
+    <div class="px-6 py-4">
+        <th:block layout:fragment="card-content"></th:block>
+    </div>
+</div>
+
+<!-- Card with footer -->
+<div th:fragment="with-footer" class="bg-white rounded-lg shadow-sm">
+    <div class="px-6 py-4">
+        <th:block layout:fragment="card-content"></th:block>
+    </div>
+    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+        <th:block layout:fragment="card-footer"></th:block>
+    </div>
+</div>
+
+<!-- Stats card -->
+<div th:fragment="stats(title, value, subtitle)"
+     class="bg-white rounded-lg shadow-sm p-6">
+    <div class="text-sm font-medium text-gray-500" th:text="${title}">Stat Title</div>
+    <div class="mt-2 text-3xl font-bold text-gray-900" th:text="${value}">123</div>
+    <div th:if="${subtitle}"
+         class="mt-1 text-sm text-gray-600"
+         th:text="${subtitle}">Subtitle</div>
+</div>

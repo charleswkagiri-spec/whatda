@@ -1,0 +1,39 @@
+<!-- Empty State Component -->
+
+<!-- Simple empty state -->
+<div th:fragment="simple(message)"
+     class="text-center py-12">
+    <p class="text-gray-500 text-sm" th:text="${message}">No data available</p>
+</div>
+
+<!-- Empty state with icon -->
+<div th:fragment="with-icon(icon, title, message)"
+     class="text-center py-12">
+    <div class="text-6xl mb-4" th:text="${icon}">📭</div>
+    <h3 class="text-lg font-medium text-gray-900 mb-2" th:text="${title}">Nothing here yet</h3>
+    <p class="text-gray-500 text-sm" th:text="${message}">Get started by adding your first item</p>
+</div>
+
+<!-- Empty state with action -->
+<div th:fragment="with-action(icon, title, message, actionUrl, actionText)"
+     class="text-center py-12">
+    <div class="text-6xl mb-4" th:text="${icon}">📭</div>
+    <h3 class="text-lg font-medium text-gray-900 mb-2" th:text="${title}">Nothing here yet</h3>
+    <p class="text-gray-500 text-sm mb-6" th:text="${message}">Get started by adding your first item</p>
+    <a th:href="${actionUrl}"
+       class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition">
+        <span th:text="${actionText}">Get Started</span>
+    </a>
+</div>
+
+<!-- No search results -->
+<div th:fragment="no-results(searchTerm)"
+     class="text-center py-12">
+    <div class="text-5xl mb-4">🔍</div>
+    <h3 class="text-lg font-medium text-gray-900 mb-2">No results found</h3>
+    <p class="text-gray-500 text-sm">
+        We couldn't find anything matching
+        <span class="font-medium" th:text="${searchTerm}">your search</span>
+    </p>
+    <p class="text-gray-500 text-sm mt-2">Try adjusting your search or filters</p>
+</div>

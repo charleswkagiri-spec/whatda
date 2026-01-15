@@ -1,0 +1,42 @@
+<!-- Loading Indicator Component -->
+
+<!-- Inline spinner -->
+<div th:fragment="spinner"
+     class="htmx-indicator inline-flex items-center">
+    <svg class="animate-spin h-5 w-5 text-indigo-600" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor"
+              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+    </svg>
+    <span class="ml-2 text-sm text-gray-600">Loading...</span>
+</div>
+
+<!-- Centered spinner -->
+<div th:fragment="spinner-centered"
+     class="flex items-center justify-center py-12">
+    <div class="inline-flex items-center">
+        <svg class="animate-spin h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span class="ml-3 text-base text-gray-600">Loading...</span>
+    </div>
+</div>
+
+<!-- Skeleton loader for tables -->
+<div th:fragment="skeleton-table(rows)">
+    <div class="animate-pulse">
+        <div class="h-4 bg-gray-200 rounded w-full mb-2"
+             th:each="i : ${#numbers.sequence(1, rows ?: 5)}"></div>
+    </div>
+</div>
+
+<!-- Skeleton loader for cards -->
+<div th:fragment="skeleton-card">
+    <div class="animate-pulse bg-white rounded-lg shadow-sm p-6">
+        <div class="h-4 bg-gray-200 rounded w-3/4 mb-4"></div>
+        <div class="h-4 bg-gray-200 rounded w-full mb-2"></div>
+        <div class="h-4 bg-gray-200 rounded w-5/6"></div>
+    </div>
+</div>

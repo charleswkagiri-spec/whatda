@@ -1,0 +1,43 @@
+<!-- Team Badge Component -->
+
+<!-- Simple badge (code only) -->
+<span th:fragment="code(teamCode)"
+      class="inline-flex items-center justify-center h-8 w-8 bg-gray-200 rounded text-xs font-bold"
+      th:text="${teamCode}">
+    MCI
+</span>
+
+<!-- Badge with name -->
+<div th:fragment="badge(teamCode, teamName)"
+     class="flex items-center">
+    <div class="h-8 w-8 mr-3 bg-gray-200 rounded flex items-center justify-center text-xs font-bold"
+         th:text="${teamCode}">
+        MCI
+    </div>
+    <div class="text-sm font-medium text-gray-900" th:text="${teamName}">Manchester City</div>
+</div>
+
+<!-- Compact badge (for mobile) -->
+<div th:fragment="badge-compact(teamCode, teamName)"
+     class="flex items-center">
+    <div class="h-6 w-6 mr-2 bg-gray-200 rounded flex items-center justify-center text-xs font-bold flex-shrink-0"
+         th:text="${teamCode}">
+        MCI
+    </div>
+    <div class="text-xs font-medium text-gray-900 truncate" th:text="${teamName}">Manchester City</div>
+</div>
+
+<!-- Badge with crest (if crest URLs are available) -->
+<div th:fragment="badge-with-crest(teamCode, teamName, crestUrl)"
+     class="flex items-center">
+    <img th:if="${crestUrl}"
+         th:src="${crestUrl}"
+         th:alt="${teamName}"
+         class="h-8 w-8 mr-3 rounded object-contain"/>
+    <div th:unless="${crestUrl}"
+         class="h-8 w-8 mr-3 bg-gray-200 rounded flex items-center justify-center text-xs font-bold"
+         th:text="${teamCode}">
+        MCI
+    </div>
+    <div class="text-sm font-medium text-gray-900" th:text="${teamName}">Manchester City</div>
+</div>

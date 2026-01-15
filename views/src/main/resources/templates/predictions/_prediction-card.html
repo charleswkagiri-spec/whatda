@@ -1,0 +1,52 @@
+<!-- Private Fragment: Prediction Card -->
+<div th:fragment="card" class="bg-white rounded-lg shadow-sm mb-6"
+     x-data="predictionPage"
+     th:attr="data-predictions=${predictionsJson},
+              data-can-swap=${canSwap},
+              data-is-initial-prediction=${isInitialPrediction},
+              data-current-standings=${currentStandingsJson},
+              data-fixtures=${fixturesJson},
+              data-current-points=${currentPointsJson}">
+
+    <!-- Contextual Instructions -->
+    <div th:if="${isCurrentRound}" class="px-6 pt-4">
+        <div th:replace="~{predictions/_contextual-banners :: banners}"></div>
+    </div>
+
+    <!-- Comparison Toggles -->
+    <div th:if="${isCurrentRound}" class="px-6 pt-4 pb-2 space-y-2">
+        <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer hover:text-gray-900 transition">
+            <input type="checkbox" x-model="showStandings"
+                   class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+            <span>Compare with current standings</span>
+        </label>
+
+        <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer hover:text-gray-900 transition">
+            <input type="checkbox" x-model="showFixtures"
+                   class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+            <span>Show fixtures</span>
+        </label>
+
+        <label class="flex items-center gap-2 text-sm text-gray-600 cursor-pointer hover:text-gray-900 transition">
+            <input type="checkbox" x-model="showPoints"
+                   class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+            <span>Show current points</span>
+        </label>
+    </div>
+
+    <!-- Teams Table (embedded directly or via fragment) -->
+    <div class="px-6 py-4">
+        <div th:replace="~{predictions/_teams-table :: table}"></div>
+    </div>
+
+    <!-- Actions Footer -->
+    <div th:if="${isCurrentRound}" x-show="canSwap" class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+        <div th:replace="~{predictions/_swap-controls :: controls}"></div>
+    </div>
+
+    <!-- Last Updated Info -->
+    <div th:if="${swapStatus != null && swapStatus.lastSwapAt != 'Never'}"
+         class="text-center text-sm text-gray-500 pb-4">
+        <p>Last updated: <span th:text="${swapStatus.lastSwapAt}">Jan 01, 2024 12:00</span></p>
+    </div>
+</div>

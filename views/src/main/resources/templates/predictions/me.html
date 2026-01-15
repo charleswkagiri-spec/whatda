@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>My Predictions</title>
+    
+    <!-- Page-specific scripts -->
+    <th:block layout:fragment="scripts">
+        <script th:src="@{/js/components/predictionPage.js}" type="module"></script>
+    </th:block>
+</head>
+
+<body>
+<div layout:fragment="content">
+    <div id="prediction-page" th:fragment="predictionPage" class="max-w-4xl mx-auto">
+        
+        <!-- Page Header -->
+        <div th:replace="~{components/card :: with-header-actions('My Prediction')}">
+            <th:block layout:fragment="card-actions">
+                <div class="flex items-center gap-2">
+                    <span class="text-sm text-gray-600">
+                        Gameweek <span th:text="${viewingRound}">19</span>
+                    </span>
+                    <span th:if="${isCurrentRound}"
+                          class="text-xs font-medium text-green-600">
+                        (Current)
+                    </span>
+                </div>
+            </th:block>
+            
+            <div layout:fragment="card-content">
+                <!-- Status Indicator -->
+                <div class="mb-4">
+                    <div class="inline-flex items-center gap-2 text-sm">
+                        <span th:if="${isCurrentRound && canSwap}"
+                              class="flex items-center gap-1.5 text-green-600 font-medium">
+                            <span class="w-2 h-2 bg-green-600 rounded-full"></span>
+                            Ready to modify
+                        </span>
+                        <span th:if="${isCurrentRound && !canSwap}"
+                              class="flex items-center gap-1.5 text-yellow-600 font-medium">
+                            <span class="w-2 h-2 bg-yellow-600 rounded-full"></span>
+                            <span th:text="${swapStatus?.message}">Cooldown active</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Round Navigation -->
+                <div th:replace="~{predictions/_round-navigation :: nav}"></div>
+            </div>
+        </div>
+
+        <!-- Results Banner (HTMX loaded) -->
+        <div th:if="${isCurrentRound}"
+             id="results-banner"
+             hx-get="/predictions/me/latest-result-banner"
+             hx-trigger="load"
+             hx-swap="innerHTML">
+        </div>
+
+        <!-- Prediction Table with Alpine.js -->
+        <div th:replace="~{predictions/_prediction-card :: card}"></div>
+    </div>
+</div>
+
+<!-- Page initialization script -->
+<th:block layout:fragment="page-scripts">
+    <script>
+        // Results banner dismissal logic
+        (function() {
+            const dismissedKey = 'ligitabl.resultsBannerDismissed';
+            window.Ligitabl = window.Ligitabl || {};
+            window.Ligitabl.resultsBannerDismissed = sessionStorage.getItem(dismissedKey) === '1';
+
+            if (window.Ligitabl.resultsBannerDismissed) {
+                document.getElementById('results-banner')?.remove();
+            }
+
+            document.addEventListener('click', (event) => {
+                const trigger = event.target?.closest?.('[data-dismiss-results-banner="true"]');
+                if (!trigger) return;
+                
+                window.Ligitabl.resultsBannerDismissed = true;
+                sessionStorage.setItem(dismissedKey, '1');
+                document.getElementById('results-banner')?.remove();
+            });
+        })();
+    </script>
+</th:block>
+</body>
+</html>
